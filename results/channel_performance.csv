@@ -1,6 +1,0 @@
-app,registered_users,paying_users,tx_count,revenue_usd,payer_share_of_reg_pct,arppu_usd,revenue_share_pct
-mobile,188744,6866,9999,81732.6,3.64,11.9,88.61
-ios,8836,392,569,4845.26,4.44,12.36,5.25
-desktop,3539,253,374,3253.37,7.15,12.86,3.53
-android,1260,153,217,2409.17,12.14,15.75,2.61
-unknown,3,0,0,0.0,0.0,0.0,0.0
