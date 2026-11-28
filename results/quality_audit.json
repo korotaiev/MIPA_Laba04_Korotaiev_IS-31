@@ -1,0 +1,14 @@
+{
+  "users_total": 202382,
+  "countries_dict_rows": 253,
+  "raw_payments": 11330,
+  "valid_payments": 11330,
+  "rejected_payments": 0,
+  "exact_duplicate_rows": 0,
+  "pay_before_reg_rows": 0,
+  "missing_age_in_users": 2,
+  "namibia_na_users": 1,
+  "namibia_na_payments": 0,
+  "min_pay_dt": "2024-04-05 01:10:26",
+  "max_pay_dt": "2024-05-11 11:04:11"
+}

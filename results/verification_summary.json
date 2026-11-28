@@ -1,0 +1,39 @@
+{
+  "student": "Коротаєв Михайло Олександрович, ІС-31",
+  "verified_utc": "2026-11-28T13:07:25.238004+00:00",
+  "mode": "saved",
+  "model": "gemma3:4b",
+  "unit_tests_passed": 24,
+  "functions_verified": [
+    {
+      "Функція асистента": "1. auto_eda",
+      "Статус": "saved_validated",
+      "Елементів": 3
+    },
+    {
+      "Функція асистента": "2. explain_metric_drop",
+      "Статус": "saved_validated",
+      "Елементів": 4
+    },
+    {
+      "Функція асистента": "3. suggest_hypotheses",
+      "Статус": "saved_validated",
+      "Елементів": 6
+    },
+    {
+      "Функція асистента": "4a. nl_to_sql_query (Топ-8 країн)",
+      "Статус": "saved_validated",
+      "Елементів": 8
+    },
+    {
+      "Функція асистента": "4b. nl_to_sql_query (Платформи)",
+      "Статус": "saved_validated",
+      "Елементів": 4
+    },
+    {
+      "Функція асистента": "5. executive_summary",
+      "Статус": "saved_validated",
+      "Елементів": 4
+    }
+  ]
+}

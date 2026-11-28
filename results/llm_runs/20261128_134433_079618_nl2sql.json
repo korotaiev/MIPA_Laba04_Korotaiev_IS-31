@@ -1,0 +1,33 @@
+{
+  "task": "nl2sql",
+  "model": "gemma3:4b",
+  "created_utc": "2026-11-28T12:44:33.079684+00:00",
+  "question": "Покажи топ-8 країн за загальною виручкою у період з 2024-04-05 по 2024-05-10 із кількістю унікальних платників та середнім чеком.",
+  "question_sha256": "b715eb3a6ab5183930db9f8a1de537d8f14a68b8e6e39da18f23540de9178a5e",
+  "system_prompt": "Ти — експерт із продуктової аналітики та SQLite. Твоє завдання — перетворити запитання аналітика українською мовою на безпечний, точний і читабельний SELECT-запит до реляційної бази SQLite.\n\nСхема доступних таблиць у базі даних:\n1. Таблиця `payments` (очищені транзакції у USD):\n   - `user_id` (INTEGER) — ідентифікатор користувача\n   - `pay_dt` (TEXT, формат 'YYYY-MM-DD HH:MM:SS') — час платежу (діапазон даних: з 2024-04-05 по 2024-05-11; день 2024-05-11 неповний)\n   - `pay_date` (TEXT, формат 'YYYY-MM-DD') — календарна дата платежу\n   - `amount_usd` (REAL) — сума транзакції в USD\n   - `feature_type_id` (INTEGER: 1 або 2) — ідентифікатор платної функції\n   - `app` (TEXT: 'mobile', 'ios', 'desktop', 'android') — платформа користувача\n   - `country_code` (TEXT, наприклад 'UA', 'US', 'DE', 'ZA', 'NA') — дволітерний код країни\n   - `country_name` (TEXT) — повна англійська назва країни\n   - `payer_type` (TEXT: 'first_payment' або 'repeat_payment') — перша чи повторна покупка користувача\n   - `cohort_tenure` (TEXT: 'new_reg_le7d' або 'existing_gt7d') — покупка в перші 7 діб після реєстрації чи пізніше\n\n2. Таблиця `registrations` (усі зареєстровані користувачі, 202 382 рядки):\n   - `user_id` (INTEGER PRIMARY KEY), `reg_dt` (TEXT), `reg_date` (TEXT), `gender` (TEXT: 'm', 'f'), `age` (REAL), `app` (TEXT), `country_code` (TEXT), `country_name` (TEXT)\n\n3. Таблиця `countries` (довідник країн, 253 рядки):\n   - `country_code` (TEXT), `country_name` (TEXT)\n\nПравила генерації SQL:\n- Генеруй ТІЛЬКИ один SELECT або WITH ... SELECT запит у діалекті SQLite.\n- Заборонено використовувати будь-які оператори зміни схеми чи даних (INSERT, UPDATE, DELETE, DROP, PRAGMA), коментарі (-- або /* */) та крапку з комою всередині запиту.\n- Округлюй дробові підсумки у SELECT за допомогою ROUND(..., 2).\n- Для підрахунку унікальних платників завжди використовуй COUNT(DISTINCT user_id), щоб не множити користувачів на кількість їхніх транзакцій.\n- Якщо користувач не вказав інший інтервал дат, не відкидай дані довільно, або явно зазнач у поясненні застосований фільтр дат.\n- Поверни лише JSON із полями: `sql_query`, `explanation` (коротке пояснення логіки розрахунку українською мовою) та `caveat` (застереження для аналітика українською мовою).",
+  "user_prompt": "Запитання аналітика: Покажи топ-8 країн за загальною виручкою у період з 2024-04-05 по 2024-05-10 із кількістю унікальних платників та середнім чеком.\nПобудуй один безпечний SELECT-запит у діалекті SQLite та поверни JSON зі полями sql_query, explanation, caveat.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "raw_content": "{\n  \"sql_query\": \"WITH DailyPayments AS (SELECT user_id, country_code, SUM(amount_usd) AS total_amount, COUNT(DISTINCT user_id) AS unique_payers FROM payments WHERE pay_dt BETWEEN '2024-04-05 00:00:00' AND '2024-05-10 23:59:59' GROUP BY user_id, country_code) SELECT country_code, ROUND(total_amount, 2), unique_payers, ROUND(AVG(total_amount), 2) FROM DailyPayments ORDER BY total_amount DESC LIMIT 8\",\n  \"explanation\": \"Цей запит обчислює загальну виручку, кількість унікальних платників та середній чек для кожної країни в період з 2024-04-05 по 2024-05-10.  Він використовує підзапити та агрегацію для отримання необхідних показників.  Результат сортується за загальною виручкою у порядку спадання та обмежується першими 8 рядками.\",\n  \"caveat\": \"Загальна виручка обчислюється на основі всіх транзакцій у зазначений період.  Кількість унікальних платників - це кількість унікальних user_id, які здійснили транзакції.  Середній чек - це середнє значення загальної виручки для кожної країни.  Результат може бути неточним, якщо дані про платежі неповні або неточні.\"\n}",
+      "prompt_eval_count": 893,
+      "eval_count": 357,
+      "done_reason": "stop"
+    }
+  ],
+  "status": "validated",
+  "validated_response": {
+    "sql_query": "WITH DailyPayments AS (SELECT user_id, country_code, SUM(amount_usd) AS total_amount, COUNT(DISTINCT user_id) AS unique_payers FROM payments WHERE pay_dt BETWEEN '2024-04-05 00:00:00' AND '2024-05-10 23:59:59' GROUP BY user_id, country_code) SELECT country_code, ROUND(total_amount, 2), unique_payers, ROUND(AVG(total_amount), 2) FROM DailyPayments ORDER BY total_amount DESC LIMIT 8",
+    "explanation": "Цей запит обчислює загальну виручку, кількість унікальних платників та середній чек для кожної країни в період з 2024-04-05 по 2024-05-10.  Він використовує підзапити та агрегацію для отримання необхідних показників.  Результат сортується за загальною виручкою у порядку спадання та обмежується першими 8 рядками.",
+    "caveat": "Загальна виручка обчислюється на основі всіх транзакцій у зазначений період.  Кількість унікальних платників - це кількість унікальних user_id, які здійснили транзакції.  Середній чек - це середнє значення загальної виручки для кожної країни.  Результат може бути неточним, якщо дані про платежі неповні або неточні."
+  },
+  "preview_rows": [
+    {
+      "country_code": "PL",
+      "ROUND(total_amount, 2)": 5.99,
+      "unique_payers": 1,
+      "ROUND(AVG(total_amount), 2)": 12.04
+    }
+  ],
+  "elapsed_sec": 9.957
+}

@@ -1,0 +1,14 @@
+{
+  "start": "2024-04-05",
+  "end": "2024-05-10",
+  "days": 36,
+  "revenue_usd": 92240.4,
+  "tx_count": 11159,
+  "paying_users": 7664,
+  "avg_check_usd": 8.27,
+  "arppu_usd": 12.04,
+  "tx_per_payer": 1.46,
+  "repeat_tx_share_pct": 31.32,
+  "repeat_revenue_share_pct": 35.22,
+  "new_registrations": 137226
+}

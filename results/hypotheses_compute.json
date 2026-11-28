@@ -1,0 +1,333 @@
+{
+  "status": "compute_only",
+  "task": "hypotheses",
+  "facts": {
+    "M01": {
+      "label": "Порівнювані п'ятиденні інтервали (Пн-Пт)",
+      "value": "база 2024-04-29..2024-05-03 vs цільовий 2024-05-06..2024-05-10",
+      "unit": ""
+    },
+    "M02": {
+      "label": "Загальне значення revenue_usd у базовому періоді",
+      "value": 19425.64,
+      "unit": "USD"
+    },
+    "M03": {
+      "label": "Загальне значення revenue_usd у цільовому періоді",
+      "value": 17991.01,
+      "unit": "USD"
+    },
+    "M04": {
+      "label": "Абсолютна зміна revenue_usd (спадання)",
+      "value": -1434.63,
+      "unit": "USD"
+    },
+    "M05": {
+      "label": "Відносна зміна revenue_usd (спадання)",
+      "value": -7.39,
+      "unit": "%"
+    },
+    "M06": {
+      "label": "Кількість платежів: база",
+      "value": 2390,
+      "unit": "платежів"
+    },
+    "M07": {
+      "label": "Кількість платежів: цільовий період",
+      "value": 2232,
+      "unit": "платежів"
+    },
+    "M08": {
+      "label": "Унікальні платники (paying_users): база",
+      "value": 1730,
+      "unit": "платників"
+    },
+    "M09": {
+      "label": "Унікальні платники (paying_users): цільовий період",
+      "value": 1642,
+      "unit": "платників"
+    },
+    "M10": {
+      "label": "Середній чек (avg_check_usd): база",
+      "value": 8.13,
+      "unit": "USD"
+    },
+    "M11": {
+      "label": "Середній чек (avg_check_usd): цільовий період",
+      "value": 8.06,
+      "unit": "USD"
+    },
+    "M12": {
+      "label": "app=mobile: базовий період",
+      "value": 18119.79,
+      "unit": "USD"
+    },
+    "M13": {
+      "label": "app=mobile: цільовий період",
+      "value": 17289.28,
+      "unit": "USD"
+    },
+    "M14": {
+      "label": "app=mobile: зміна delta (спадання)",
+      "value": -830.51,
+      "unit": "USD"
+    },
+    "M15": {
+      "label": "app=desktop: базовий період",
+      "value": 937.34,
+      "unit": "USD"
+    },
+    "M16": {
+      "label": "app=desktop: цільовий період",
+      "value": 554.07,
+      "unit": "USD"
+    },
+    "M17": {
+      "label": "app=desktop: зміна delta (спадання)",
+      "value": -383.27,
+      "unit": "USD"
+    },
+    "M18": {
+      "label": "app=android: базовий період",
+      "value": 325.54,
+      "unit": "USD"
+    },
+    "M19": {
+      "label": "app=android: цільовий період",
+      "value": 105.4,
+      "unit": "USD"
+    },
+    "M20": {
+      "label": "app=android: зміна delta (спадання)",
+      "value": -220.14,
+      "unit": "USD"
+    },
+    "M21": {
+      "label": "app=ios: базовий період",
+      "value": 42.97,
+      "unit": "USD"
+    },
+    "M22": {
+      "label": "app=ios: цільовий період",
+      "value": 42.26,
+      "unit": "USD"
+    },
+    "M23": {
+      "label": "app=ios: зміна delta (спадання)",
+      "value": -0.71,
+      "unit": "USD"
+    },
+    "M24": {
+      "label": "payer_type=first_payment: базовий період",
+      "value": 12674.11,
+      "unit": "USD"
+    },
+    "M25": {
+      "label": "payer_type=first_payment: цільовий період",
+      "value": 11591.21,
+      "unit": "USD"
+    },
+    "M26": {
+      "label": "payer_type=first_payment: зміна delta (спадання)",
+      "value": -1082.9,
+      "unit": "USD"
+    },
+    "M27": {
+      "label": "payer_type=repeat_payment: базовий період",
+      "value": 6751.53,
+      "unit": "USD"
+    },
+    "M28": {
+      "label": "payer_type=repeat_payment: цільовий період",
+      "value": 6399.8,
+      "unit": "USD"
+    },
+    "M29": {
+      "label": "payer_type=repeat_payment: зміна delta (спадання)",
+      "value": -351.73,
+      "unit": "USD"
+    },
+    "M30": {
+      "label": "feature_type_id=1: базовий період",
+      "value": 15887.79,
+      "unit": "USD"
+    },
+    "M31": {
+      "label": "feature_type_id=1: цільовий період",
+      "value": 14754.43,
+      "unit": "USD"
+    },
+    "M32": {
+      "label": "feature_type_id=1: зміна delta (спадання)",
+      "value": -1133.36,
+      "unit": "USD"
+    },
+    "M33": {
+      "label": "feature_type_id=2: базовий період",
+      "value": 3537.85,
+      "unit": "USD"
+    },
+    "M34": {
+      "label": "feature_type_id=2: цільовий період",
+      "value": 3236.58,
+      "unit": "USD"
+    },
+    "M35": {
+      "label": "feature_type_id=2: зміна delta (спадання)",
+      "value": -301.27,
+      "unit": "USD"
+    },
+    "M36": {
+      "label": "country_code=ZA (South Africa): базовий період",
+      "value": 1560.74,
+      "unit": "USD"
+    },
+    "M37": {
+      "label": "country_code=ZA (South Africa): цільовий період",
+      "value": 1024.2,
+      "unit": "USD"
+    },
+    "M38": {
+      "label": "country_code=ZA (South Africa): зміна delta (спадання)",
+      "value": -536.54,
+      "unit": "USD"
+    },
+    "M39": {
+      "label": "country_code=UA (Ukraine): базовий період",
+      "value": 4262.65,
+      "unit": "USD"
+    },
+    "M40": {
+      "label": "country_code=UA (Ukraine): цільовий період",
+      "value": 4750.1,
+      "unit": "USD"
+    },
+    "M41": {
+      "label": "country_code=UA (Ukraine): зміна delta (зростання)",
+      "value": 487.45,
+      "unit": "USD"
+    },
+    "M42": {
+      "label": "country_code=US (United States of America): базовий період",
+      "value": 2926.09,
+      "unit": "USD"
+    },
+    "M43": {
+      "label": "country_code=US (United States of America): цільовий період",
+      "value": 3412.57,
+      "unit": "USD"
+    },
+    "M44": {
+      "label": "country_code=US (United States of America): зміна delta (зростання)",
+      "value": 486.48,
+      "unit": "USD"
+    },
+    "M45": {
+      "label": "country_code=ES (Spain): базовий період",
+      "value": 1315.73,
+      "unit": "USD"
+    },
+    "M46": {
+      "label": "country_code=ES (Spain): цільовий період",
+      "value": 849.35,
+      "unit": "USD"
+    },
+    "M47": {
+      "label": "country_code=ES (Spain): зміна delta (спадання)",
+      "value": -466.38,
+      "unit": "USD"
+    },
+    "M48": {
+      "label": "country_code=GB (United Kingdom of Great Britain and Northern Ireland): базовий період",
+      "value": 1072.62,
+      "unit": "USD"
+    },
+    "M49": {
+      "label": "country_code=GB (United Kingdom of Great Britain and Northern Ireland): цільовий період",
+      "value": 677.79,
+      "unit": "USD"
+    },
+    "M50": {
+      "label": "country_code=GB (United Kingdom of Great Britain and Northern Ireland): зміна delta (спадання)",
+      "value": -394.83,
+      "unit": "USD"
+    },
+    "M51": {
+      "label": "Базове вікно моніторингу 05.04-10.05: сумарна виручка",
+      "value": 92240.4,
+      "unit": "USD"
+    },
+    "M52": {
+      "label": "Базове вікно 05.04-10.05: унікальні платники",
+      "value": 7664,
+      "unit": "платників"
+    },
+    "M53": {
+      "label": "Повторні платники (2+ покупок): частка серед платників",
+      "value": 35.78,
+      "unit": "%"
+    },
+    "M54": {
+      "label": "Повторні платники (2+ покупок): частка у загальній виручці",
+      "value": 59.01,
+      "unit": "%"
+    },
+    "M55": {
+      "label": "Сегмент Power Payers (3+ покупок): кількість користувачів",
+      "value": 566,
+      "unit": "платників"
+    },
+    "M56": {
+      "label": "Сегмент Power Payers (3+ покупок): частка у виручці",
+      "value": 19.79,
+      "unit": "%"
+    },
+    "M57": {
+      "label": "Топ-10% платників за LTV (поріг P90): частка у виручці",
+      "value": 29.37,
+      "unit": "%"
+    },
+    "M58": {
+      "label": "Канал app=mobile: частка платників від зареєстрованих",
+      "value": 3.64,
+      "unit": "%"
+    },
+    "M59": {
+      "label": "Канал app=mobile: дохід на платника ARPPU",
+      "value": 11.9,
+      "unit": "USD"
+    },
+    "M60": {
+      "label": "Канал app=ios: частка платників від зареєстрованих",
+      "value": 4.44,
+      "unit": "%"
+    },
+    "M61": {
+      "label": "Канал app=ios: дохід на платника ARPPU",
+      "value": 12.36,
+      "unit": "USD"
+    },
+    "M62": {
+      "label": "Канал app=desktop: частка платників від зареєстрованих",
+      "value": 7.15,
+      "unit": "%"
+    },
+    "M63": {
+      "label": "Канал app=desktop: дохід на платника ARPPU",
+      "value": 12.86,
+      "unit": "USD"
+    },
+    "M64": {
+      "label": "Канал app=android: частка платників від зареєстрованих",
+      "value": 12.14,
+      "unit": "%"
+    },
+    "M65": {
+      "label": "Канал app=android: дохід на платника ARPPU",
+      "value": 15.75,
+      "unit": "USD"
+    }
+  },
+  "findings": [],
+  "audit_note": "Режим compute_only: обчислено детерміновані метрики Pandas без звернення до LLM."
+}

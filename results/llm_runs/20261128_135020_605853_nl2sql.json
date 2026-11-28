@@ -1,0 +1,51 @@
+{
+  "task": "nl2sql",
+  "model": "gemma3:4b",
+  "created_utc": "2026-11-28T12:50:20.605909+00:00",
+  "question": "Порівняй платформи за кількістю платежів, унікальними платниками, загальною виручкою та середнім чеком у період з 2024-04-05 по 2024-05-10.",
+  "question_sha256": "46c3c7eb59e8129360b0aa490bf5f4b1e9452471ad0b4bff945947312114a37b",
+  "system_prompt": "Ти — експерт із продуктової аналітики та SQLite. Твоє завдання — перетворити запитання аналітика українською мовою на безпечний, точний і читабельний SELECT-запит до реляційної бази SQLite.\n\nСхема доступних таблиць у базі даних:\n1. Таблиця `payments` (очищені транзакції у USD):\n   - `user_id` (INTEGER) — ідентифікатор користувача\n   - `pay_dt` (TEXT, формат 'YYYY-MM-DD HH:MM:SS') — час платежу (діапазон даних: з 2024-04-05 по 2024-05-11; день 2024-05-11 неповний)\n   - `pay_date` (TEXT, формат 'YYYY-MM-DD') — календарна дата платежу\n   - `amount_usd` (REAL) — сума транзакції в USD\n   - `feature_type_id` (INTEGER: 1 або 2) — ідентифікатор платної функції\n   - `app` (TEXT: 'mobile', 'ios', 'desktop', 'android') — платформа користувача\n   - `country_code` (TEXT, наприклад 'UA', 'US', 'DE', 'ZA', 'NA') — дволітерний код країни\n   - `country_name` (TEXT) — повна англійська назва країни\n   - `payer_type` (TEXT: 'first_payment' або 'repeat_payment') — перша чи повторна покупка користувача\n   - `cohort_tenure` (TEXT: 'new_reg_le7d' або 'existing_gt7d') — покупка в перші 7 діб після реєстрації чи пізніше\n\n2. Таблиця `registrations` (усі зареєстровані користувачі, 202 382 рядки):\n   - `user_id` (INTEGER PRIMARY KEY), `reg_dt` (TEXT), `reg_date` (TEXT), `gender` (TEXT: 'm', 'f'), `age` (REAL), `app` (TEXT), `country_code` (TEXT), `country_name` (TEXT)\n\n3. Таблиця `countries` (довідник країн, 253 рядки):\n   - `country_code` (TEXT), `country_name` (TEXT)\n\nПравила генерації SQL:\n- Генеруй ТІЛЬКИ один SELECT або WITH ... SELECT запит у діалекті SQLite.\n- НЕ використовуй підзапити `WITH` (CTE), якщо всі потрібні колонки (`country_code`, `country_name`, `app`, `user_id`, `amount_usd`, `pay_date`, `payer_type`, `feature_type_id`) вже присутні в одній таблиці `payments`! Пиши прямий і прозорий запит `SELECT ... FROM payments WHERE ... GROUP BY ... ORDER BY ...`.\n- Якщо запит обчислює агрегати (`SUM`, `COUNT`, `AVG`) у розрізі категорії (`country_code`, `country_name`, `app` тощо), ОБОВ'ЯЗКОВО вкажи `GROUP BY` за всіма неагрегованими колонками у `SELECT`!\n- Для фільтрації за календарними датами використовуй колонку `pay_date BETWEEN 'YYYY-MM-DD' AND 'YYYY-MM-DD'`.\n- Заборонено використовувати будь-які оператори зміни схеми чи даних (INSERT, UPDATE, DELETE, DROP, PRAGMA), коментарі (-- або /* */) та крапку з комою всередині запиту.\n- Округлюй дробові підсумки у SELECT за допомогою `ROUND(SUM(amount_usd), 2)` та `ROUND(AVG(amount_usd), 2)` і давай зрозумілі псевдоніми колонкам (`AS revenue_usd`, `AS paying_users`, `AS avg_check_usd`).\n- Для підрахунку унікальних платників завжди використовуй `COUNT(DISTINCT user_id)`.\n- Поверни лише JSON із полями: `sql_query`, `explanation` (коротке пояснення логіки розрахунку українською мовою) та `caveat` (застереження для аналітика українською мовою).",
+  "user_prompt": "Запитання аналітика: Порівняй платформи за кількістю платежів, унікальними платниками, загальною виручкою та середнім чеком у період з 2024-04-05 по 2024-05-10.\nПобудуй один безпечний SELECT-запит у діалекті SQLite та поверни JSON зі полями sql_query, explanation, caveat.",
+  "attempts": [
+    {
+      "attempt": 1,
+      "raw_content": "{\n  \"sql_query\": \"SELECT app, COUNT(DISTINCT user_id) AS paying_users, ROUND(SUM(amount_usd), 2) AS revenue_usd, ROUND(AVG(amount_usd), 2) AS avg_check_usd FROM payments WHERE pay_date BETWEEN '2024-04-05' AND '2024-05-10' GROUP BY app\",\n  \"explanation\": \"Цей запит обчислює кількість унікальних платників, загальну виручку та середній чек для кожної платформи (app) у період з 2024-04-05 по 2024-05-10. Він групує результати за платформою, щоб отримати агреговані дані для кожної платформи.\",\n  \"caveat\": \"Запит не враховує платформи, які не мають жодних транзакцій у вказаному періоді. Також, оскільки дані про платформи зберігаються у таблиці `payments`, а не окремо, то агрегація відбувається на основі цієї таблиці.\"\n}",
+      "prompt_eval_count": 1101,
+      "eval_count": 251,
+      "done_reason": "stop"
+    }
+  ],
+  "status": "validated",
+  "validated_response": {
+    "sql_query": "SELECT app, COUNT(DISTINCT user_id) AS paying_users, ROUND(SUM(amount_usd), 2) AS revenue_usd, ROUND(AVG(amount_usd), 2) AS avg_check_usd FROM payments WHERE pay_date BETWEEN '2024-04-05' AND '2024-05-10' GROUP BY app",
+    "explanation": "Цей запит обчислює кількість унікальних платників, загальну виручку та середній чек для кожної платформи (app) у період з 2024-04-05 по 2024-05-10. Він групує результати за платформою, щоб отримати агреговані дані для кожної платформи.",
+    "caveat": "Запит не враховує платформи, які не мають жодних транзакцій у вказаному періоді. Також, оскільки дані про платформи зберігаються у таблиці `payments`, а не окремо, то агрегація відбувається на основі цієї таблиці."
+  },
+  "preview_rows": [
+    {
+      "app": "android",
+      "paying_users": 153,
+      "revenue_usd": 2409.17,
+      "avg_check_usd": 11.1
+    },
+    {
+      "app": "desktop",
+      "paying_users": 253,
+      "revenue_usd": 3253.37,
+      "avg_check_usd": 8.7
+    },
+    {
+      "app": "ios",
+      "paying_users": 392,
+      "revenue_usd": 4845.26,
+      "avg_check_usd": 8.52
+    },
+    {
+      "app": "mobile",
+      "paying_users": 6866,
+      "revenue_usd": 81732.6,
+      "avg_check_usd": 8.17
+    }
+  ],
+  "elapsed_sec": 4.409
+}
